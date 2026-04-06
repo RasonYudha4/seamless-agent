@@ -21,7 +21,7 @@ export interface ProfileData {
     role: string;
 }
 
-export type WSMessageType = "chat_message" | "ui_change" | "update_profile";
+export type WSMessageType = "chat_message" | "ui_change" | "update_profile" | "navigate";
 
 export interface WSChatMessage {
   type: "chat_message";
@@ -38,4 +38,12 @@ export interface WSProfileChange {
   payload: Partial<ProfileData>;
 }
 
-export type WSMessage = WSChatMessage | WSUIChange | WSProfileChange;
+export interface WSNavigation {
+  type: "navigate";
+  payload: {
+    target: string;
+    focus: string | null;
+  };
+}
+
+export type WSMessage = WSChatMessage | WSUIChange | WSProfileChange | WSNavigation;

@@ -16,6 +16,9 @@ export function parseMessage(raw: string): WSMessage | null {
       case "update_profile":
         console.log(msg);
         return { type: "update_profile", payload: msg.payload ?? {} };
+      case "navigate":
+        console.log(msg);
+        return { type: "navigate", payload: msg.payload ?? {} };
       default:
         console.warn("[WS] Unknown message type:", msg.type);
         return null;

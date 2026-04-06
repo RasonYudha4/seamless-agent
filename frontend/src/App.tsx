@@ -8,13 +8,13 @@ import ChatPage from "./pages/chat/page";
 import ProfilePage from "./pages/profile/page";
 import DepartmentPage from "./pages/department/page";
 import { Toaster } from "sonner";
+import { useNavigationStore } from "./store/navigationStore";
 
 export default function App() {
   const { sendMessage } = useWebSocket();
   const { resetUI } = useUIStore();
 
-  const [activeTab, setActiveTab] = useState("profile");
-
+  const { activeTab, navigate } = useNavigationStore();
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ export default function App() {
       <Toaster position="top-right" theme="dark" />
       <div className="flex h-screen w-full overflow-hidden">
 
-        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Sidebar activeTab={activeTab} setActiveTab={(tab) => navigate(tab)} />
 
         <div className="flex flex-col flex-1 min-w-0">
           <header className="flex items-center justify-end px-6 py-4 border-b border-zinc-700/50 h-17.25`">

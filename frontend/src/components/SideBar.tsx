@@ -1,6 +1,6 @@
 interface SidebarProps {
     activeTab: string;
-    setActiveTab: (tabId: string) => void;
+    setActiveTab: (tabId: string, focusId?: string | null) => void;
 }
 
 export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {

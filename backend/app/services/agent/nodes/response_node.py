@@ -22,8 +22,15 @@ async def run(state: AgentState) -> AgentState:
             "payload": profile_commands,
         })
 
+    if nav_commands := state.get("navigation_commands"):
+        await ws_manager.send(client_id, {
+            "type": "navigate", 
+            "payload": nav_commands
+        })
+
     return {
         "ai_response": None,
         "ui_commands": None,
-        "profile_commands": None
+        "profile_commands": None,
+        "navigation_commands": None
     }

@@ -15,3 +15,4 @@ class AgentState(TypedDict):
     chat_history: list[dict]
 
     profile_commands: Optional[dict]
+    navigation_commands: Optional[dict]

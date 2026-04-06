@@ -9,6 +9,7 @@ Available intents:
 - "ui_change"      : user wants to change the UI appearance (theme, colors, font, layout)
 - "rag"            : user wants to query or summarize an uploaded document
 - "general_prompt" : general question or conversation
+- "navigate"       : user wants to view a specific page, look up data, or see a table (e.g., departments, profiles)
 - "update_profile" : user wants to update their profile data
 
 Respond ONLY with a valid JSON array of intent strings. No explanation. No markdown.
