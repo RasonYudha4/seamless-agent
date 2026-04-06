@@ -1,4 +1,4 @@
-import type { Message } from "../../types";
+import type { Message } from "../../../types";
 
 interface MessageBubbleProps {
     message: Message;
@@ -17,8 +17,8 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
 
             <div
                 className={`max-w-[70%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${isUser
-                        ? "bg-zinc-700 text-zinc-100 rounded-tr-sm"
-                        : "bg-zinc-800/80 text-zinc-200 rounded-tl-sm border border-zinc-700/50"
+                    ? "bg-zinc-700 text-zinc-100 rounded-tr-sm"
+                    : "bg-zinc-800/80 text-zinc-200 rounded-tl-sm border border-zinc-700/50"
                     }`}
             >
                 {message.content}

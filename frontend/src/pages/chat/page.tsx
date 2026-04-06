@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useChatStore } from "../../store/chatStore";
-import MessageBubble from "./MessageBubble";
-import ChatInput from "./ChatInput";
+import MessageBubble from "./components/MessageBubble";
+import ChatInput from "./components/ChatInput";
 
 interface ChatWindowProps {
     onSend: (message: string) => void;
 }
 
-export default function ChatWindow({ onSend }: ChatWindowProps) {
+export default function ChatPage({ onSend }: ChatWindowProps) {
     const { messages, isTyping } = useChatStore();
     const bottomRef = useRef<HTMLDivElement | null>(null);
 

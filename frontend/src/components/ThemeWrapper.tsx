@@ -1,5 +1,5 @@
 import type { ReactNode, CSSProperties } from "react";
-import { useUIStore } from "../../store/uiStore";
+import { useUIStore } from "../store/uiStore";
 
 interface ThemeWrapperProps {
     children: ReactNode;
