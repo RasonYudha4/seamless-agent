@@ -16,4 +16,14 @@ async def run(state: AgentState) -> AgentState:
             "payload": ui_commands,
         })
 
-    return state
+    if profile_commands := state.get("profile_commands"):
+        await ws_manager.send(client_id, {
+            "type": "update_profile",
+            "payload": profile_commands,
+        })
+
+    return {
+        "ai_response": None,
+        "ui_commands": None,
+        "profile_commands": None
+    }

@@ -24,12 +24,6 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
             {/* Navigation Links */}
             <nav className="flex-1 py-6 px-4 space-y-2">
                 <button
-                    onClick={() => setActiveTab("chat")}
-                    className={getNavClass("chat")}
-                >
-                    Chat
-                </button>
-                <button
                     onClick={() => setActiveTab("profile")}
                     className={getNavClass("profile")}
                 >

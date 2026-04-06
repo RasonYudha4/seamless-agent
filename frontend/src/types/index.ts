@@ -14,7 +14,14 @@ export interface UIState {
   layout: string;
 }
 
-export type WSMessageType = "chat_message" | "ui_change";
+export interface ProfileData {
+    fullName: string;
+    email: string;
+    department: string;
+    role: string;
+}
+
+export type WSMessageType = "chat_message" | "ui_change" | "update_profile";
 
 export interface WSChatMessage {
   type: "chat_message";
@@ -26,4 +33,9 @@ export interface WSUIChange {
   payload: Partial<UIState>;
 }
 
-export type WSMessage = WSChatMessage | WSUIChange;
+export interface WSProfileChange {
+  type: "update_profile";
+  payload: Partial<ProfileData>;
+}
+
+export type WSMessage = WSChatMessage | WSUIChange | WSProfileChange;

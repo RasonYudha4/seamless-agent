@@ -16,4 +16,4 @@ def _build_prompt(state: AgentState) -> str:
 async def run(state: AgentState) -> AgentState:
     prompt = _build_prompt(state)
     response = await ollama_client.complete(prompt)
-    return {**state, "ai_response": response.strip()}
+    return {"ai_response": response.strip()}

@@ -26,4 +26,4 @@ async def run(state: AgentState) -> AgentState:
     except (json.JSONDecodeError, ValueError):
         ui_commands = {}
 
-    return {**state, "ui_commands": ui_commands}
+    return {"ui_commands": ui_commands}

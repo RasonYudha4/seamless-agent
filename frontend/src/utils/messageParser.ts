@@ -8,11 +8,14 @@ export function parseMessage(raw: string): WSMessage | null {
 
     switch (msg.type) {
       case "chat_message":
-        console.log(msg)
+        console.log(msg);
         return { type: "chat_message", content: msg.content ?? "" };
       case "ui_change":
-        console.log(msg)
+        console.log(msg);
         return { type: "ui_change", payload: msg.payload ?? {} };
+      case "update_profile":
+        console.log(msg);
+        return { type: "update_profile", payload: msg.payload ?? {} };
       default:
         console.warn("[WS] Unknown message type:", msg.type);
         return null;

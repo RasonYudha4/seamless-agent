@@ -16,7 +16,6 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
 
 interface DataTableRowActionsProps<TData> {
     row: TData
@@ -32,11 +31,9 @@ export function DataTableRowActions<TData>({ row }: DataTableRowActionsProps<TDa
     return (
         <Dialog open={isViewModalOpen} onOpenChange={setIsViewModalOpen}>
             <DropdownMenu>
-                <DropdownMenuTrigger>
-                    <Button variant="ghost" className="h-8 w-8 p-0 text-zinc-400 hover:text-zinc-100">
-                        <span className="sr-only">Open menu</span>
-                        <MoreHorizontal className="h-4 w-4" />
-                    </Button>
+                <DropdownMenuTrigger className="flex h-8 w-8 items-center justify-center rounded-md p-0 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-700">
+                    <span className="sr-only">Open menu</span>
+                    <MoreHorizontal className="h-4 w-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="bg-zinc-900 border-zinc-800 text-zinc-300">
 

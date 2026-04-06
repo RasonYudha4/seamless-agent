@@ -13,3 +13,5 @@ class AgentState(TypedDict):
     ai_response: Optional[str]
 
     chat_history: list[dict]
+
+    profile_commands: Optional[dict]

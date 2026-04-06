@@ -19,7 +19,7 @@ export default function ChatPage({ onSend }: ChatWindowProps) {
         <div className="flex flex-col h-full">
             <div className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
                 {messages.length === 0 && (
-                    <div className="flex flex-col items-center justify-center h-full text-zinc-500 gap-2">
+                    <div className="flex flex-col items-center justify-center h- gap-2">
                         <span className="text-3xl">⬡</span>
                         <p className="text-sm">Start a conversation or ask to change the UI</p>
                     </div>
@@ -32,9 +32,9 @@ export default function ChatPage({ onSend }: ChatWindowProps) {
                 {isTyping && (
                     <div className="flex items-center gap-2 text-zinc-500 text-sm pl-2">
                         <div className="flex gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce [animation-delay:0ms]" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce [animation-delay:150ms]" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce [animation-delay:300ms]" />
+                            <span className="w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:0ms]" />
+                            <span className="w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:150ms]" />
+                            <span className="w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:300ms]" />
                         </div>
                         <span>thinking...</span>
                     </div>

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { useUIStore } from "../store/uiStore";
 import { useChatStore } from "../store/chatStore";
 import { parseMessage } from "../utils/messageParser";
+import { useProfileStore } from "@/store/profileStore";
+import { toast } from "sonner";
 
 const WS_URL = "ws://localhost:8000/api/v1/chat/ws";
 
@@ -13,6 +15,8 @@ export function useWebSocket(): UseWebSocketReturn {
     const ws = useRef<WebSocket | null>(null);
     const { applyUIChanges } = useUIStore();
     const { addMessage, setTyping } = useChatStore();
+
+    const { updateProfile } = useProfileStore();
 
     useEffect(() => {
         ws.current = new WebSocket(WS_URL);
@@ -33,6 +37,20 @@ export function useWebSocket(): UseWebSocketReturn {
             if (msg.type === "ui_change") {
                 setTyping(false);
                 applyUIChanges(msg.payload);
+
+                toast.success("Theme Applied", {
+                    description: "The interface has been updated based on your request.",
+                });
+            }
+
+            if (msg.type === "update_profile") {
+                setTyping(false); 
+                updateProfile(msg.payload); 
+                
+                const updatedKeys = Object.keys(msg.payload).join(", ");
+                toast.success("Profile Updated", {
+                    description: `Successfully updated: ${updatedKeys}`,
+                });
             }
         };
 
@@ -47,7 +65,7 @@ export function useWebSocket(): UseWebSocketReturn {
         return () => {
             ws.current?.close();
         };
-    }, []);
+    }, [applyUIChanges, addMessage, setTyping, updateProfile]);
 
     const sendMessage = useCallback((message: string) => {
         if (ws.current?.readyState === WebSocket.OPEN) {
@@ -55,7 +73,7 @@ export function useWebSocket(): UseWebSocketReturn {
             addMessage({ role: "user", content: message });
             ws.current.send(JSON.stringify({ message }));
         } 
-    }, []);
+    }, [addMessage, setTyping]);
 
     return { sendMessage }
 }

@@ -9,6 +9,7 @@ Available intents:
 - "ui_change"      : user wants to change the UI appearance (theme, colors, font, layout)
 - "rag"            : user wants to query or summarize an uploaded document
 - "general_prompt" : general question or conversation
+- "update_profile" : user wants to update their profile data
 
 Respond ONLY with a valid JSON array of intent strings. No explanation. No markdown.
 Examples:
@@ -30,4 +31,5 @@ async def run(state: AgentState) -> AgentState:
     except (json.JSONDecodeError, ValueError):
         intents = ["general_prompt"]
 
-    return {**state, "intents": intents}
+    print(f"🎯 CLASSIFIED INTENTS: {intents}")
+    return {"intents": intents}

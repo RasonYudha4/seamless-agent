@@ -1,6 +1,6 @@
 from langgraph.graph import StateGraph, END
 
-from app.services.agent.nodes import intent_classifier, prompt_node, response_node, ui_node
+from app.services.agent.nodes import intent_classifier, prompt_node, response_node, ui_node, profile_node
 from app.services.agent.state import AgentState
 
 def _route_intents(state: AgentState) -> list[str]:
@@ -14,6 +14,8 @@ def _route_intents(state: AgentState) -> list[str]:
         routes.append("rag")
     if "general_prompt" in intents or not routes:
         routes.append("general_prompt")
+    if "update_profile" in intents:
+        routes.append("update_profile")
 
     return routes
 
@@ -23,6 +25,7 @@ def build_graph():
     graph.add_node("classify_intent", intent_classifier.run)
     graph.add_node("ui_change", ui_node.run)
     graph.add_node("general_prompt", prompt_node.run)
+    graph.add_node("update_profile", profile_node.run)
     graph.add_node("respond", response_node.run)
 
     graph.set_entry_point("classify_intent")
@@ -32,12 +35,14 @@ def build_graph():
         _route_intents,
         {
             "ui_change": "ui_change",
+            "update_profile": "update_profile",
             "general_prompt": "general_prompt",
         }
     )
 
     graph.add_edge("ui_change", "respond")
     graph.add_edge("general_prompt", "respond")
+    graph.add_edge("update_profile", "respond")
     graph.add_edge("respond", END)
 
     return graph.compile()
