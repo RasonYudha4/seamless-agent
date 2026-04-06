@@ -67,6 +67,11 @@ export function useWebSocket(): UseWebSocketReturn {
             : "",
         });
       }
+
+      if (msg.type === "chat_chunk") {
+        setTyping(false);
+        useChatStore.getState().appendChunk(msg.content);
+      }
     };
 
     ws.current.onclose = () => {

@@ -4,11 +4,11 @@ from app.core.websocket_manager import ws_manager
 async def run(state: AgentState) -> AgentState:
     client_id = state["client_id"]
 
-    if ai_response := state.get("ai_response"):
-        await ws_manager.send(client_id, {
-            "type": "chat_message",
-            "content": ai_response,
-        })
+    # if ai_response := state.get("ai_response"):
+    #     await ws_manager.send(client_id, {
+    #         "type": "chat_message",
+    #         "content": ai_response,
+    #     })
 
     if ui_commands := state.get("ui_commands"):
         await ws_manager.send(client_id, {

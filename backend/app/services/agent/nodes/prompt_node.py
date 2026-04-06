@@ -1,5 +1,6 @@
 from app.services.agent.state import AgentState
 from app.services import ollama_client
+from app.core.websocket_manager import ws_manager
 
 def _build_prompt(state: AgentState) -> str:
     history_block = ""
@@ -13,7 +14,18 @@ def _build_prompt(state: AgentState) -> str:
         f"Assistant:"
     )
 
-async def run(state: AgentState) -> AgentState:
+async def run(state: AgentState) -> dict:
     prompt = _build_prompt(state)
-    response = await ollama_client.complete(prompt)
-    return {"ai_response": response.strip()}
+    client_id = state["client_id"] 
+    
+    full_response = ""
+    
+    async for chunk in ollama_client.stream(prompt):
+        full_response += chunk
+        
+        await ws_manager.send(client_id, {
+            "type": "chat_chunk", 
+            "content": chunk
+        })
+        
+    return {"ai_response": full_response.strip()}

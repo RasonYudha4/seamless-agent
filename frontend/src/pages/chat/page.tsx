@@ -11,6 +11,9 @@ export default function ChatPage({ onSend }: ChatWindowProps) {
     const { messages, isTyping } = useChatStore();
     const bottomRef = useRef<HTMLDivElement | null>(null);
 
+    const lastMessage = messages[messages.length - 1];
+    const isWaitingForFirstToken = isTyping && lastMessage?.role === "user";
+
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages, isTyping]);
@@ -29,7 +32,7 @@ export default function ChatPage({ onSend }: ChatWindowProps) {
                     <MessageBubble key={msg.id} message={msg} />
                 ))}
 
-                {isTyping && (
+                {isWaitingForFirstToken && (
                     <div className="flex items-center gap-2 text-zinc-500 text-sm pl-2">
                         <div className="flex gap-1">
                             <span className="w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:0ms]" />

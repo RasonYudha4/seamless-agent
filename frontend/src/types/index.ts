@@ -21,10 +21,15 @@ export interface ProfileData {
     role: string;
 }
 
-export type WSMessageType = "chat_message" | "ui_change" | "update_profile" | "navigate";
+export type WSMessageType = "chat_message" | "ui_change" | "update_profile" | "navigate" | "chat_chunk";
 
 export interface WSChatMessage {
   type: "chat_message";
+  content: string;
+}
+
+export interface WSChatChunk {
+  type: "chat_chunk";
   content: string;
 }
 
@@ -46,4 +51,4 @@ export interface WSNavigation {
   };
 }
 
-export type WSMessage = WSChatMessage | WSUIChange | WSProfileChange | WSNavigation;
+export type WSMessage = WSChatMessage | WSUIChange | WSProfileChange | WSNavigation | WSChatChunk;

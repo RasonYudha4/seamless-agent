@@ -19,6 +19,9 @@ export function parseMessage(raw: string): WSMessage | null {
       case "navigate":
         console.log(msg);
         return { type: "navigate", payload: msg.payload ?? {} };
+      case "chat_chunk":
+        console.log(msg);
+        return { type: "chat_chunk", content: msg.content ?? "" };
       default:
         console.warn("[WS] Unknown message type:", msg.type);
         return null;
